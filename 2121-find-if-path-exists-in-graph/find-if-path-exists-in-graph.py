@@ -21,9 +21,7 @@ class Solution:
         edges = hashMap[source]
         result = False
         for i in range(len(edges)):
-            if destination == edges[i]:
-                return True
-            elif self.findPath(hashMap, edges[i], destination, visited):
+            if destination == edges[i] or self.findPath(hashMap, edges[i], destination, visited):
                 return True
 
         return False
