@@ -1,14 +1,16 @@
 class Solution:
     def canVisitAllRooms(self, rooms: list[list[int]]) -> bool:
-        stack = [0]
-        visited = {0}
+        visited = set()
 
-        while stack:
-            current = stack.pop()
+        def dfs(room):
+            if room in visited:
+                return
 
-            for key in rooms[current]:
-                if key not in visited:
-                    visited.add(key)
-                    stack.append(key)
+            visited.add(room)
+
+            for key in rooms[room]:
+                dfs(key)
+
+        dfs(0)
 
         return len(visited) == len(rooms)
