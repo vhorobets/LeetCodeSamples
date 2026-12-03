@@ -6,9 +6,9 @@ class Solution:
         visited = set()
         hashMap = defaultdict(list)
 
-        for a, b in edges:
-            hashMap[a].append(b)
-            hashMap[b].append(a)
+        for u, v in edges:
+            hashMap[u].append(v)
+            hashMap[v].append(u)
 
         return self.findPath(hashMap, source, destination, visited)
 
@@ -19,7 +19,6 @@ class Solution:
         visited.add(source)
 
         edges = hashMap[source]
-        result = False
         for i in range(len(edges)):
             if destination == edges[i] or self.findPath(hashMap, edges[i], destination, visited):
                 return True
