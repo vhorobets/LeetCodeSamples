@@ -10,18 +10,21 @@ class Solution:
             hashMap[u].append(v)
             hashMap[v].append(u)
 
-        return self.findPath(hashMap, source, destination, visited)
+        stack = [source]
 
-    def findPath(self, hashMap: dict, source: int, destination: int, visited: set) -> bool:
-        if source in visited:
-            return False
+        while stack:
+            current = stack.pop()
 
-        visited.add(source)
+            if current in visited:
+                continue
 
-        edges = hashMap[source]
-        for i in range(len(edges)):
-            if destination == edges[i] or self.findPath(hashMap, edges[i], destination, visited):
-                return True
+            visited.add(current)
+
+            for neighbor in hashMap[current]:
+                if neighbor == destination:
+                    return True
+                elif neighbor not in visited:
+                    stack.append(neighbor)
 
         return False
             
