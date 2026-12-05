@@ -11,7 +11,7 @@ class Solution:
     def cloneGraph(self, node: Optional['Node']) -> Optional['Node']:
         visited = {}
 
-        def cloneNodeDfs(node: Optional['Node']) -> Optional['Node']:
+        def cloneNodeDfs(node: Optional['Node']) -> Node | None:
             if not node:
                 return None
 
