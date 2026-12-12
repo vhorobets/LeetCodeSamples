@@ -4,9 +4,6 @@ class Solution:
         colors = [-1] * len(graph)
         
         def dfs(node: int, prevColor: int):
-            if colors[node] != -1:
-                return
-
             color = 0
             if prevColor == 0:
                 color = 1
@@ -34,6 +31,8 @@ class Solution:
 
         return True
             
+    #Time complexity O(V + E)
+    #Space complexity O(V)
 
         
         
