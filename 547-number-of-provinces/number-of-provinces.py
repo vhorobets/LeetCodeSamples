@@ -4,6 +4,7 @@ class Solution:
         cnt = 0
         visited = set()
 
+        #dfs cacl only cities in one province
         def dfs(city: int):
             if city in visited:
                 return
@@ -14,6 +15,7 @@ class Solution:
                 if isConnected[city][j] == 1 and city != j:
                     dfs(j)
 
+        #outer loop to cover all
         for i in range(n):
             if i not in visited:
                 cnt += 1
