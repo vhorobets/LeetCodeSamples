@@ -12,6 +12,7 @@ class Solution:
         cnt = 0 #number of isolated computers groups
         visited = set()
 
+        #dfs check all computers in a group
         def dfs(computer: int):
             visited.add(computer)
 
