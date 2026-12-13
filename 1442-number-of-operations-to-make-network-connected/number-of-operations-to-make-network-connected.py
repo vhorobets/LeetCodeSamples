@@ -30,14 +30,10 @@ class Solution:
         #we need n - 1 cabels to connect all computers
         #we need cnt - 1 additional cabel
 
-        print(f"groups: {cnt}, connections: {len(connections)}")
-
         if n - 1 > len(connections):
-            print(1)
             return -1 #we do not have enough cabels any way
 
         if cnt - 1 > len(connections):
-            print(2)
             return -1 #we do not have enough cabels
 
         return cnt - 1
