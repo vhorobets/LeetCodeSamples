@@ -26,3 +26,7 @@ class Solution:
                         current_max = current_count
 
         return current_max
+
+        # Time Complexity: O(m * n)
+        # Space Complexity: O(m * n) due to the recursion stack
+        # The input grid is modified in-place
