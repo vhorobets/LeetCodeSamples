@@ -42,14 +42,11 @@ class Solution:
             #need to check group
             group = visited_groups[i]
             non_completed_found = False
-            group_len = len(group)
-            print(group)
             for node in group:
                 check[node] = 1
-                #if len(visited_groups[node]) != group_len or group_len != (group_len * (group_len - 1) // 2):
                 if visited_groups[node] != group:
                     non_completed_found = True
-                    #print(f"{group_len} - {(group_len * (group_len - 1) // 2)}")
+                    break
             
             if not non_completed_found:
                 cnt += 1
